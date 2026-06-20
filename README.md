@@ -23,24 +23,24 @@ This skill gives Claude Code the context to diagnose and fix these issues with c
 
 ```
 solana-perf-skill/
-├── CLAUDE.md                        # Claude configuration
-├── README.md                        # This file
-├── install.sh                       # Installer
-│
-├── skill/
-│   ├── SKILL.md                    # Router — loads sub-skills on demand
-│   ├── perf-analysis.md            # How to measure CU (Anchor logs, LiteSVM, CLI)
-│   └── optimization-patterns.md    # Anti-patterns + fixes with CU estimates
-│
-├── agents/
-│   └── optimizer-agent.yaml        # Anchor performance analysis agent
-│
-├── commands/
-│   └── analyze-cu.md               # /analyze-cu command
-│
-└── rules/
-    └── perf-rules.md               # Agent behavior rules
-```
+\─ CLAUDE.md                        # Claude configuration
+\─ README.md                        # This file
+\─ install.sh                       # Installer
+\
+\─ skill/
+\   \─ SKILL.md                    # Router - loads sub-skills on demand
+\   \─ perf-analysis.md            # How to measure CU (Anchor logs, LiteSVM, CLI)
+\   \─ optimization-patterns.md    # Anti-patterns + fixes with CU estimates
+\
+\─ agents/
+\   \── optimizer-agent.yaml        # Anchor performance analysis agent
+\
+\─ commands/
+\   \─ analyze-cu.md               # /analyze-cu command
+\
+\─ rules/
+    \─ perf-rules.md               # Agent behavior rules
+
 
 ---
 
@@ -144,7 +144,7 @@ After installation, use in Claude Code:
 |---|---|
 | Account field ordering (largest first) | 5–15% |
 | `zero_copy` for large accounts | 50–90% |
-| Remove unnecessary `#[account(mut)]` | 3–8% per account |
+| Remove unnecessary `#[account(mut)]` | 3-8% per account |
 | `AccountInfo` instead of `Account<T>` for key checks | 10–30% |
 | Remove debug `msg!()` | ~100 CU each |
 | Move CPI out of loops | 30–70% |
