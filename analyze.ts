@@ -225,14 +225,14 @@ function printReport(result: AnalysisResult): void {
   console.log(`${sep}\n`);
 
   if (result.patterns.length === 0) {
-    console.log("✅ No static anti-patterns detected.\n");
+    console.log("No static anti-patterns detected.\n");
   } else {
     const high = result.patterns.filter((p) => p.severity === "HIGH");
     const med = result.patterns.filter((p) => p.severity === "MEDIUM");
     const low = result.patterns.filter((p) => p.severity === "LOW");
 
     if (high.length > 0) {
-      console.log("🔴 HIGH SEVERITY");
+      console.log("HIGH SEVERITY");
       for (const p of high) {
         console.log(`  [${p.id}] ${p.name} — line ${p.line || "N/A"}`);
         console.log(`        ${p.hint}`);
@@ -244,7 +244,7 @@ function printReport(result: AnalysisResult): void {
     }
 
     if (med.length > 0) {
-      console.log("🟡 MEDIUM SEVERITY");
+      console.log("MEDIUM SEVERITY");
       for (const p of med) {
         console.log(`  [${p.id}] ${p.name} — line ${p.line || "N/A"}`);
         console.log(`        ${p.hint}`);
@@ -253,7 +253,7 @@ function printReport(result: AnalysisResult): void {
     }
 
     if (low.length > 0) {
-      console.log("🟢 LOW SEVERITY (quick wins)");
+      console.log("LOW SEVERITY (quick wins)");
       for (const p of low) {
         console.log(`  [${p.id}] ${p.name} — line ${p.line || "N/A"}`);
         console.log(`        ${p.hint}`);
@@ -305,12 +305,12 @@ Environment:
   const shouldSave = args.includes("--save");
 
   if (!fs.existsSync(filePath)) {
-    console.error(`❌ File not found: ${filePath}`);
+    console.error(`File not found: ${filePath}`);
     process.exit(1);
   }
 
   if (!filePath.endsWith(".rs")) {
-    console.warn(`⚠️  Expected a .rs file, got: ${filePath}`);
+    console.warn(`Expected a .rs file, got: ${filePath}`);
   }
 
   console.log(`\n🔍 Scanning ${path.basename(filePath)}...`);
@@ -319,8 +319,8 @@ Environment:
   const lines = source.split("\n").length;
   const patterns = scanFile(filePath);
 
-  console.log(`✓ Static scan complete — ${patterns.length} issues found`);
-  console.log(`🤖 Sending to Claude for AI analysis...`);
+  console.log(`Static scan complete — ${patterns.length} issues found`);
+  console.log(`Sending to Claude for AI analysis...`);
 
   const claudeReport = await analyzeWithClaude(source, patterns, path.basename(filePath));
 
